@@ -5,15 +5,18 @@ import { motion } from "framer-motion";
 const education = [
   {
     title: "BS Software Engineering",
-    place: "Pak-Austria Fachhochschule: Institute of Applied Sciences & Technology (PAF-IAST)",
-    period: "Oct 2022 – Present (7th Semester)",
-    description: "Currently pursuing Software Engineering with focus on web development, AI, and modern software practices.",
+    place:
+      "Pak-Austria Fachhochschule: Institute of Applied Sciences & Technology (PAF-IAST)",
+    period: "Oct 2022 – May 2026",
+    description:
+      "Currently pursuing Software Engineering with focus on Software & Web development, AI and modern software practices.",
   },
   {
     title: "FSc / HSSC – Pre-Engineering",
     place: "Al-Azhar Institute, Swat Panr",
     period: "2020 – 2022",
-    description: "Completed Higher Secondary School Certificate in Pre-Engineering with a strong foundation in Mathematics and Physics.",
+    description:
+      "Completed Higher Secondary School Certificate in Pre-Engineering with a strong foundation in Mathematics and Physics.",
   },
 ];
 

@@ -1,13 +1,15 @@
-'use client'
-import { motion } from 'framer-motion'
-import Image from 'next/image'
-import SectionWrapper from '../SectionWrapper'
-import pythonArticle from '@/assets/python-article.webp'
+"use client";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import SectionWrapper from "../SectionWrapper";
+import pythonArticle from "@/assets/python-article.webp";
 
 const posts = [
   {
-    title: "Mastering Python: A Comprehensive Guide to Learning, Scripting and Real-World Applications",
-    excerpt: "Python is a beginner-friendly and versatile language used in web development, data science, and automation.",
+    title:
+      "Mastering Python: A Comprehensive Guide to Learning, Scripting and Real-World Applications",
+    excerpt:
+      "Python is a beginner-friendly and versatile language used in web development, data science, and automation.",
     date: "July 17, 2025",
     image: pythonArticle,
     link: "https://medium.com/@abuzarkhanse/mastering-python-a-comprehensive-guide-to-learning-scripting-and-real-world-applications-3d8c1dd7c13c",
@@ -62,18 +64,22 @@ export default function Blog() {
 
             {/* Content */}
             <div className="p-6 flex-1 flex flex-col">
-              <div className="text-sm text-gray-600 dark:text-zinc-400">{post.date}</div>
+              <div className="text-sm text-gray-600 dark:text-zinc-400">
+                {post.date}
+              </div>
               <h3 className="mt-2 text-lg font-semibold text-gray-900 dark:text-white group-hover:text-purple-400">
                 {post.title}
               </h3>
-              <p className="mt-2 text-sm text-gray-700 dark:text-zinc-300 flex-1">{post.excerpt}</p>
+              <p className="mt-2 text-sm text-gray-700 dark:text-zinc-300 flex-1">
+                {post.excerpt}
+              </p>
               <div className="mt-4 text-purple-600 dark:text-purple-400 text-sm font-medium group-hover:underline">
-                Read More →
+                Read on Medium →
               </div>
             </div>
           </motion.a>
         ))}
       </motion.div>
     </SectionWrapper>
-  )
+  );
 }

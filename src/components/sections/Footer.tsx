@@ -1,6 +1,6 @@
-'use client'
-import { motion } from 'framer-motion'
-import { Github, Linkedin, Mail } from 'lucide-react'
+"use client";
+import { motion } from "framer-motion";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -17,7 +17,9 @@ export default function Footer() {
           viewport={{ once: true }}
           className="text-sm text-zinc-400 tracking-wide"
         >
-          © {new Date().getFullYear()} <span className="text-purple-400 font-semibold">Abuzar Khan</span>. All rights reserved.
+          © {new Date().getFullYear()}{" "}
+          <span className="text-purple-400 font-semibold">Abuzar Khan</span>.
+          All right reserved.
         </motion.p>
 
         {/* Middle: Quick Nav */}
@@ -29,13 +31,13 @@ export default function Footer() {
           className="flex flex-wrap justify-center gap-6 text-sm"
         >
           {[
-            { name: 'Home', href: '#' },
-            { name: 'About', href: '#about' },
-            { name: 'Skills', href: '#skills' },
-            { name: 'Projects', href: '#projects' },
-            { name: 'Blog', href: '#blog' },
-            { name: 'Contact', href: '#contact' },
-          ].map(link => (
+            { name: "Home", href: "#" },
+            { name: "About", href: "#about" },
+            { name: "Skills", href: "#skills" },
+            { name: "Projects", href: "#projects" },
+            { name: "Blog", href: "#blog" },
+            { name: "Contact", href: "#contact" },
+          ].map((link) => (
             <a
               key={link.name}
               href={link.href}
@@ -56,15 +58,15 @@ export default function Footer() {
         >
           {[
             {
-              href: 'https://github.com/abuzarkhanse',
+              href: "https://github.com/abuzarkhanse",
               icon: <Github size={22} />,
             },
             {
-              href: 'https://linkedin.com/in/abuzarkhan-pakistan',
+              href: "https://linkedin.com/in/abuzarkhan-pakistan",
               icon: <Linkedin size={22} />,
             },
             {
-              href: 'mailto:mrabuzar459@gmail.com',
+              href: "mailto:mrabuzar459@gmail.com",
               icon: <Mail size={22} />,
             },
           ].map((item, i) => (
@@ -81,5 +83,5 @@ export default function Footer() {
         </motion.div>
       </div>
     </footer>
-  )
+  );
 }

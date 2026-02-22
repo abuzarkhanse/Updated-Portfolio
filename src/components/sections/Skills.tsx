@@ -1,5 +1,5 @@
-'use client'
-import { motion } from 'framer-motion'
+"use client";
+import { motion } from "framer-motion";
 import {
   Globe,
   Code2,
@@ -11,13 +11,14 @@ import {
   Type,
   Server,
   Box,
-  FileJson,
+  // FileJson,
   GitBranch,
-  Wrench,
-  Laptop
-} from 'lucide-react'
-import SectionWrapper from '../SectionWrapper'
-import { JSX } from 'react'
+  // Wrench,
+  Laptop,
+  // icons,
+} from "lucide-react";
+import SectionWrapper from "../SectionWrapper";
+import { JSX } from "react";
 
 // Icon map: use lucide icons where appropriate, emoji fallback for brand-y logos
 const skillIcons: Record<string, JSX.Element> = {
@@ -26,41 +27,54 @@ const skillIcons: Record<string, JSX.Element> = {
   JavaScript: <Terminal className="w-7 h-7 text-yellow-400" />,
   TypeScript: <Type className="w-7 h-7 text-sky-400" />,
   React: <span className="text-2xl">⚛️</span>, // emoji fallback (safe & compiles)
-  'Next.js': <span className="text-lg font-semibold">Next</span>,
+  "Next.js": <span className="text-lg font-semibold">Next</span>,
   TailwindCSS: <span className="text-2xl">💨</span>,
   PHP: <FileCode className="w-7 h-7 text-indigo-400" />,
-  'Node.js': <Server className="w-7 h-7 text-green-500" />,
-  'Express.js': <Box className="w-7 h-7 text-gray-300" />,
+  "Node.js": <Server className="w-7 h-7 text-green-500" />,
+  "Express.js": <Box className="w-7 h-7 text-gray-300" />,
   MySQL: <Database className="w-7 h-7 text-orange-500" />,
   MongoDB: <span className="text-2xl">🍃</span>,
-  'Git/GitHub': <GitBranch className="w-7 h-7 text-pink-500" />,
-  'Cisco Packet Tracer': <Laptop className="w-7 h-7 text-yellow-500" />,
+  "Git/GitHub": <GitBranch className="w-7 h-7 text-pink-500" />,
+  "Cisco Packet Tracer": <Laptop className="w-7 h-7 text-yellow-500" />,
   WordPress: <Globe className="w-7 h-7 text-blue-500" />,
   Plesk: <Settings className="w-7 h-7 text-purple-400" />,
-}
+};
 
 const skills = [
   {
-    category: 'Frontend',
+    category: "Languages",
+    icons: <Globe className="w-5 h-5 text-purple-400" />,
+    items: ["C++", "C#", ".NET (Framwork)"],
+  },
+  {
+    category: "Frontend",
     icon: <Globe className="w-5 h-5 text-purple-400" />,
-    items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'TailwindCSS'],
+    items: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "TailwindCSS",
+    ],
   },
   {
-    category: 'Backend',
+    category: "Backend",
     icon: <Code2 className="w-5 h-5 text-blue-400" />,
-    items: ['PHP', 'Node.js', 'Express.js'],
+    items: ["PHP", "Node.js", "Express.js"],
   },
   {
-    category: 'Database',
+    category: "Database",
     icon: <Database className="w-5 h-5 text-green-400" />,
-    items: ['MySQL', 'MongoDB'],
+    items: ["MySQL", "MongoDB"],
   },
   {
-    category: 'Tools & Others',
+    category: "Tools & Others",
     icon: <Settings className="w-5 h-5 text-yellow-400" />,
-    items: ['Git/GitHub', 'Cisco Packet Tracer', 'WordPress', 'Plesk'],
+    items: ["Git/GitHub", "Cisco Packet Tracer", "WordPress", "Plesk"],
   },
-]
+];
 
 export default function Skills() {
   return (
@@ -93,7 +107,9 @@ export default function Skills() {
           >
             <div className="flex items-center gap-3 mb-4">
               {skill.icon}
-              <h3 className="text-lg font-semibold text-white">{skill.category}</h3>
+              <h3 className="text-lg font-semibold text-white">
+                {skill.category}
+              </h3>
             </div>
 
             <ul className="flex flex-wrap gap-3 mt-2">
@@ -105,13 +121,19 @@ export default function Skills() {
                   {/* floating animation wrapper */}
                   <motion.div
                     animate={{ y: [0, -6, 0] }}
-                    transition={{ repeat: Infinity, duration: 2.2 + i * 0.05, ease: 'easeInOut' }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 2.2 + i * 0.05,
+                      ease: "easeInOut",
+                    }}
                     className="absolute inset-0 flex items-center justify-center"
                   >
                     {/* ICON: visible by default; fades out on hover */}
                     <div className="flex items-center justify-center">
                       <div className="transition-opacity duration-200 opacity-100 group-hover:opacity-0">
-                        {skillIcons[item] ?? <FileCode className="w-6 h-6 text-zinc-300" />}
+                        {skillIcons[item] ?? (
+                          <FileCode className="w-6 h-6 text-zinc-300" />
+                        )}
                       </div>
                       {/* TEXT: hidden by default; appears on hover */}
                       <div className="absolute text-center px-1 text-xs text-white font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -126,5 +148,5 @@ export default function Skills() {
         ))}
       </motion.div>
     </SectionWrapper>
-  )
+  );
 }

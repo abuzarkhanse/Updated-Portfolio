@@ -1,6 +1,6 @@
-'use client'
-import { motion } from 'framer-motion'
-import { FileDown, Eye } from 'lucide-react'
+"use client";
+import { motion } from "framer-motion";
+import { FileDown, Eye } from "lucide-react";
 
 export default function Resume() {
   return (
@@ -23,13 +23,14 @@ export default function Resume() {
         className="mt-12 max-w-2xl mx-auto glass rounded-2xl shadow-glass p-8 text-center flex flex-col items-center gap-6"
       >
         <p className="text-zinc-300 text-lg">
-          Download or view my latest resume to explore my education, experience, and skills in detail.
+          Download or view my latest resume to explore my education, experience,
+          and skills in detail.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 mt-4">
           {/* Download CV */}
           <a
-            href="/AbuzarKhan-Resume.pdf"
+            href="/AbuzarKhan_Resume J.pdf"
             download
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 px-5 py-3 text-sm font-medium text-white shadow-neon hover:shadow-lg transition"
           >
@@ -39,7 +40,7 @@ export default function Resume() {
 
           {/* View Online */}
           <a
-            href="/AbuzarKhan-Resume.pdf"
+            href="/AbuzarKhan_Resume J.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-medium text-white/90 hover:border-white/40 hover:bg-white/5 transition"
@@ -50,5 +51,5 @@ export default function Resume() {
         </div>
       </motion.div>
     </section>
-  )
+  );
 }
