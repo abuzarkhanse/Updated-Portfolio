@@ -7,6 +7,7 @@ const links = [
   { label: "GitHub", href: site.github },
   { label: "LinkedIn", href: site.linkedin },
   { label: "CV", href: site.resume },
+  { label: "Research CV", href: site.researchCv },
 ];
 
 export default function Contact() {

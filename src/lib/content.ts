@@ -7,6 +7,7 @@ export const site = {
   github: "https://github.com/abuzarkhanse",
   linkedin: "https://www.linkedin.com/in/abuzarkhan-pakistan/",
   resume: "/Abuzar-Khan-CV.pdf",
+  researchCv: "/Abuzar-Khan-Research-CV.pdf",
   description:
     "Abuzar Khan is a software engineer in Pakistan who builds full-stack web apps, desktop software and security tooling.",
 };
