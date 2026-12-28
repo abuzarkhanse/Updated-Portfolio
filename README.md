@@ -28,4 +28,28 @@ All text, projects, skills and dates live in `src/lib/content.ts`. The CV is the
 
 ## Contact
 
-The contact form and the chat button open WhatsApp with the message already written. The number is `whatsapp` in `src/lib/content.ts`.
+The number is `whatsapp` in `src/lib/content.ts`. The chat button opens WhatsApp with the message already written, and so does the form until the keys below are set.
+
+With the keys, the form asks for the visitor's WhatsApp number and delivers the message to mine in one press, through Meta's WhatsApp Cloud API:
+
+1. In [Meta for Developers](https://developers.facebook.com/apps), create an app with the WhatsApp use case. It comes with a free test number.
+2. In API Setup, add your own number as a recipient and confirm the code.
+3. In [WhatsApp Manager](https://business.facebook.com/wa/manage/message-templates/), create a Utility template named `portfolio_message` in English (`en`) with this body, and wait for approval:
+
+   ```
+   New message from your portfolio website.
+
+   Name: {{1}}
+   WhatsApp: {{2}}
+   Message: {{3}}
+
+   Reply to the number above to answer.
+   ```
+
+4. In Business Settings, create a system user with full control of the app and the WhatsApp account, and generate a token that does not expire, with the `whatsapp_business_messaging` permission.
+5. In Vercel, add the environment variables below and redeploy.
+
+| Name | Value |
+| --- | --- |
+| `WHATSAPP_TOKEN` | The system user token |
+| `WHATSAPP_PHONE_ID` | Phone number ID of the test number, from API Setup |

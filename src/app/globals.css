@@ -60,6 +60,12 @@ body {
   outline-offset: 4px;
 }
 
+/* Fields show focus with their border instead. */
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
 button {
   cursor: pointer;
 }
