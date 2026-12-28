@@ -6,7 +6,7 @@ import Terrain from "../Terrain";
 const links = [
   { label: "GitHub", href: site.github },
   { label: "LinkedIn", href: site.linkedin },
-  { label: "Curriculum vitae", href: site.resume },
+  { label: "CV", href: site.resume },
 ];
 
 export default function Contact() {
@@ -35,8 +35,8 @@ export default function Contact() {
       </div>
       <footer className="relative h-56 border-t border-line">
         <Terrain className="absolute inset-0 size-full" />
-        <div className="relative mx-auto flex h-full max-w-7xl items-end justify-between px-5 pb-6 font-medium md:px-10">
-          <p className="rounded-full bg-ground px-4 py-2">© {new Date().getFullYear()} Abuzar Khan</p>
+        <div className="relative mx-auto flex h-full max-w-7xl items-end gap-3 px-5 pb-6 font-medium md:px-10">
+          <p className="rounded-full bg-ground px-4 py-2">© {Math.max(2027, new Date().getFullYear())} Abuzar Khan</p>
           <a href="#top" className="rounded-full bg-ground px-4 py-2">
             <span className="draw pb-0.5">Back to top</span>
           </a>

@@ -2,12 +2,17 @@ export const site = {
   name: "Abuzar Khan",
   url: "https://abuzarkhan.vercel.app",
   email: "mrabuzar459@gmail.com",
+  /** International format, digits only. */
+  whatsapp: "923469900986",
   github: "https://github.com/abuzarkhanse",
   linkedin: "https://www.linkedin.com/in/abuzarkhan-pakistan/",
   resume: "/Abuzar-Khan-CV.pdf",
   description:
     "Abuzar Khan is a software engineer in Pakistan who builds full-stack web apps, desktop software and security tooling.",
 };
+
+export const whatsappLink = (text: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const navLinks = [
   { label: "Projects", href: "#projects" },
