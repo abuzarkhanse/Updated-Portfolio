@@ -38,7 +38,7 @@ export const featured: FeaturedProject[] = [
   {
     title: "EMAP",
     summary:
-      "My final year project. It replaces the emails and spreadsheets universities use to run final year projects, thesis reviews and research publication with one platform.",
+      "My final-year project. It replaces the emails and spreadsheets universities use to run final-year projects, from proposal to evaluation.",
     tags: ["ASP.NET MVC", "C#", "Bootstrap"],
     visual: "pipeline",
   },
