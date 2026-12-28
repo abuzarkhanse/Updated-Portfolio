@@ -26,12 +26,6 @@ npm run dev
 
 All text, projects, skills and dates live in `src/lib/content.ts`. The CV is the PDF in `public/`.
 
-## Contact form
+## Contact
 
-`/api/contact` sends mail through Gmail and needs these environment variables:
-
-| Name | Value |
-| --- | --- |
-| `EMAIL_USER` | Gmail address that sends the message |
-| `EMAIL_PASS` | Gmail app password for that address |
-| `EMAIL_TO` | Where messages arrive (defaults to `EMAIL_USER`) |
+The contact form and the chat button open WhatsApp with the message already written. The number is `whatsapp` in `src/lib/content.ts`.

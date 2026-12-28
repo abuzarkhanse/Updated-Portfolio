@@ -1,75 +1,81 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { site } from "@/lib/content";
+import { Mail } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import { site, whatsappLink } from "@/lib/content";
 import Magnetic from "./Magnetic";
-
-type Status = "idle" | "sending" | "sent" | "failed";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 const input =
   "mt-2 w-full rounded-xl border-2 border-line bg-raised px-4 py-3 text-lg transition-colors hover:border-contour focus:border-signal focus:outline-none";
 
+/** Hands the message to WhatsApp or the visitor's mail app, so there is no server that can fail. */
 export default function ContactForm() {
-  const [status, setStatus] = useState<Status>("idle");
+  const form = useRef<HTMLFormElement>(null);
+  const [link, setLink] = useState("");
 
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
+  const compose = () => {
+    const data = new FormData(form.current!);
+    return { name: String(data.get("name")).trim(), message: String(data.get("message")).trim() };
+  };
+
+  const sendWhatsApp = (e: FormEvent) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      if (!res.ok) throw new Error(`Contact form returned ${res.status}`);
-      form.reset();
-      setStatus("sent");
-    } catch {
-      setStatus("failed");
-    }
+    const { name, message } = compose();
+    const url = whatsappLink(`Hi Abuzar, I'm ${name}.\n\n${message}`);
+    setLink(url);
+    window.open(url, "_blank", "noopener");
+  };
+
+  const sendEmail = () => {
+    if (!form.current?.reportValidity()) return;
+    const { name, message } = compose();
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    window.location.href = `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(message)}`;
   };
 
   return (
-    <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
+    <form ref={form} onSubmit={sendWhatsApp} className="grid content-start gap-5">
       <label className="font-semibold">
         Your name
         <input name="name" autoComplete="name" maxLength={100} required className={input} />
       </label>
       <label className="font-semibold">
-        Your email
-        <input name="email" type="email" autoComplete="email" maxLength={200} required className={input} />
-      </label>
-      <label className="font-semibold sm:col-span-2">
         Message
-        <textarea name="message" rows={5} maxLength={5000} required className={input} />
+        <textarea name="message" rows={5} maxLength={1500} required className={input} />
       </label>
-      <label className="absolute -left-[9999px]" aria-hidden>
-        Leave this empty
-        <input name="website" tabIndex={-1} autoComplete="off" />
-      </label>
-      <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
+      <div className="flex flex-wrap items-center gap-3">
         <Magnetic>
-          <button
-            disabled={status === "sending"}
-            className="rounded-full bg-signal px-8 py-3.5 text-lg font-semibold text-on-signal disabled:opacity-60"
-          >
-            {status === "sending" ? "Sending" : "Send message"}
+          <button className="inline-flex items-center gap-2.5 rounded-full bg-signal px-7 py-3.5 text-lg font-semibold text-on-signal">
+            <WhatsAppIcon size={22} /> Send on WhatsApp
           </button>
         </Magnetic>
-        <p role="status" className="font-medium">
-          {status === "sent" && "Message sent. I will reply by email."}
-          {status === "failed" && (
-            <>
-              That did not send. Email me at{" "}
-              <a className="underline decoration-signal decoration-2 underline-offset-4" href={`mailto:${site.email}`}>
-                {site.email}
-              </a>{" "}
-              instead.
-            </>
-          )}
-        </p>
+        <Magnetic>
+          <button
+            type="button"
+            onClick={sendEmail}
+            className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink px-7 py-3 text-lg font-semibold transition-colors hover:bg-ink hover:text-ground"
+          >
+            <Mail size={20} /> Send by email
+          </button>
+        </Magnetic>
       </div>
+      <p role="status" className="font-medium">
+        {link && (
+          <>
+            Press send in WhatsApp to finish. If it did not open,{" "}
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-signal decoration-2 underline-offset-4"
+            >
+              open the chat here
+            </a>
+            .
+          </>
+        )}
+      </p>
     </form>
   );
 }
