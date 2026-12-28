@@ -29,7 +29,8 @@ export type FeaturedProject = {
   title: string;
   summary: string;
   tags: string[];
-  href: string;
+  /** Leave out when the code is private: the card is then shown without a link. */
+  href?: string;
   visual: VisualKind;
 };
 
@@ -37,9 +38,8 @@ export const featured: FeaturedProject[] = [
   {
     title: "EMAP",
     summary:
-      "My final year project. It replaces the emails and spreadsheets universities use to run final year projects, thesis reviews and research publication with one platform.",
+      "My final-year project. It replaces the emails and spreadsheets universities use to run final-year projects, from proposal to evaluation.",
     tags: ["ASP.NET MVC", "C#", "Bootstrap"],
-    href: "https://github.com/abuzarkhanse/EMAP",
     visual: "pipeline",
   },
   {
