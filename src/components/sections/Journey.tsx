@@ -73,7 +73,7 @@ export default function Journey() {
         <circle cx={x * W} cy={yAt(x)} r="18" fill="none" stroke="var(--ink)" strokeWidth="3" />
       </svg>
 
-      <ol className="mt-8 grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+      <ol className="mt-8 grid gap-x-8 md:grid-cols-2 lg:grid-cols-4">
         {journey.map((w, i) => (
           <li
             key={w.title}
