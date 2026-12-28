@@ -1,4 +1,5 @@
 import { site } from "@/lib/content";
+import { canSendWhatsApp } from "@/lib/whatsapp-server";
 import ContactForm from "../ContactForm";
 import CopyEmail from "../CopyEmail";
 import Terrain from "../Terrain";
@@ -32,7 +33,7 @@ export default function Contact() {
             ))}
           </ul>
         </div>
-        <ContactForm />
+        <ContactForm direct={canSendWhatsApp} />
       </div>
       <footer className="relative h-56 border-t border-line">
         <Terrain className="absolute inset-0 size-full" />
