@@ -3,6 +3,7 @@ import { Archivo, Hanken_Grotesk } from "next/font/google";
 import PointerEffects from "@/components/PointerEffects";
 import WhatsAppChat from "@/components/WhatsAppChat";
 import { site } from "@/lib/content";
+import { canSendWhatsApp } from "@/lib/whatsapp-server";
 import "./globals.css";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="antialiased">
         <script dangerouslySetInnerHTML={{ __html: applySavedTheme }} />
         {children}
-        <WhatsAppChat />
+        <WhatsAppChat direct={canSendWhatsApp} />
         <PointerEffects />
       </body>
     </html>
