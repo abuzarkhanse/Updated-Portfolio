@@ -28,9 +28,9 @@ All text, projects, skills and dates live in `src/lib/content.ts`. The CV is the
 
 ## Contact
 
-The number is `whatsapp` in `src/lib/content.ts`. The chat button opens WhatsApp with the message already written, and so does the form until the keys below are set.
+The number is `whatsapp` in `src/lib/content.ts`. Until the keys below are set, the form and the corner chat open WhatsApp with the message already written.
 
-With the keys, the form asks for the visitor's WhatsApp number and delivers the message to mine in one press, through Meta's WhatsApp Cloud API:
+With the keys, both ask for the visitor's name and WhatsApp number and deliver the message to mine in one press, through Meta's WhatsApp Cloud API:
 
 1. In [Meta for Developers](https://developers.facebook.com/apps), create an app with the WhatsApp use case. It comes with a free test number.
 2. In API Setup, add your own number as a recipient and confirm the code.

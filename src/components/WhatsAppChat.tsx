@@ -6,14 +6,29 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import portrait from "@/assets/me.jpg";
 import { whatsappLink } from "@/lib/content";
+import { checkPhone, sendMessage } from "@/lib/send-message";
 import Magnetic from "./Magnetic";
 import WhatsAppIcon from "./WhatsAppIcon";
 
+const field =
+  "w-full rounded-2xl border-2 border-line bg-ground px-4 py-2 placeholder:text-muted focus:border-[#25d366] focus:outline-none";
+const theirs = "w-fit max-w-[90%] rounded-2xl rounded-tl-sm bg-ground px-4 py-3";
+const empty = { name: "", phone: "", message: "", website: "" };
+
 const starters = ["I have a job opening", "I have a project for you", "Just saying hi"];
 
-/** Chat button in the corner. It opens a small window that starts a WhatsApp conversation. */
-export default function WhatsAppChat() {
+/**
+ * Chat button in the corner. With `direct`, the window delivers the message to my WhatsApp and the
+ * visitor stays on the page. Without it, the message opens in the visitor's own WhatsApp.
+ */
+export default function WhatsAppChat({ direct }: { direct: boolean }) {
   const [open, setOpen] = useState(false);
+  // Kept here, not in the window, so closing it by accident does not lose the text.
+  const [values, setValues] = useState(empty);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState("");
+  const messageBox = useRef<HTMLTextAreaElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const reduced = useReducedMotion();
@@ -36,11 +51,32 @@ export default function WhatsAppChat() {
     };
   }, [open]);
 
-  const send = (e: FormEvent<HTMLFormElement>) => {
+  // On short screens the reason for a failure would otherwise sit below the fold.
+  useEffect(() => {
+    if (error) scroller.current?.scrollTo({ top: scroller.current.scrollHeight });
+  }, [error]);
+
+  const set = (key: keyof typeof empty, value: string) => setValues((v) => ({ ...v, [key]: value }));
+  const link = whatsappLink(`Hi Abuzar! ${values.name ? `I'm ${values.name}. ` : ""}${values.message}`);
+
+  const send = async (e: FormEvent) => {
     e.preventDefault();
-    const text = String(new FormData(e.currentTarget).get("text")).trim();
-    window.open(whatsappLink(text || "Hi Abuzar, I found you through your portfolio."), "_blank", "noopener");
-    setOpen(false);
+    if (status === "sending") return;
+    if (!direct) {
+      window.open(link, "_blank", "noopener");
+      setOpen(false);
+      return;
+    }
+    setStatus("sending");
+    setError("");
+    const problem = await sendMessage(values);
+    setError(problem ?? "");
+    setStatus(problem ? "idle" : "sent");
+  };
+
+  const writeAnother = () => {
+    set("message", "");
+    setStatus("idle");
   };
 
   return (
@@ -50,7 +86,7 @@ export default function WhatsAppChat() {
           <motion.div
             id="whatsapp-chat"
             role="dialog"
-            aria-label="Chat with Abuzar on WhatsApp"
+            aria-label="Message Abuzar on WhatsApp"
             initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 20 }}
@@ -63,42 +99,132 @@ export default function WhatsAppChat() {
               </span>
               <div>
                 <p className="font-bold">Abuzar Khan</p>
-                <p className="text-sm">Chat on WhatsApp</p>
+                <p className="text-sm">{direct ? "Replies on WhatsApp" : "Chat on WhatsApp"}</p>
               </div>
             </div>
-            <div className="p-4">
-              <p className="w-fit rounded-2xl rounded-tl-sm bg-ground px-4 py-3">Hi! What would you like to talk about?</p>
-              <ul className="mt-4 flex flex-wrap justify-end gap-2">
-                {starters.map((s) => (
-                  <li key={s}>
-                    <a
-                      href={whatsappLink(`Hi Abuzar! ${s}.`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setOpen(false)}
-                      className="block rounded-2xl rounded-br-sm border-2 border-line px-4 py-2 font-medium transition-colors hover:border-[#25d366] active:border-[#25d366]"
-                    >
-                      {s}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <form onSubmit={send} className="mt-4 flex gap-2">
-                <input
-                  name="text"
-                  aria-label="Your message"
-                  placeholder="Write a message"
-                  maxLength={1000}
-                  autoComplete="off"
-                  className="min-w-0 flex-1 rounded-full border-2 border-line bg-ground px-4 py-2 placeholder:text-muted focus:border-[#25d366] focus:outline-none"
-                />
-                <button
-                  aria-label="Open in WhatsApp"
-                  className="grid size-11 shrink-0 place-items-center rounded-full bg-[#25d366] text-[#06291a] transition-transform hover:scale-110 active:scale-95"
-                >
-                  <SendHorizontal size={20} />
-                </button>
-              </form>
+            <div ref={scroller} className="max-h-[calc(100dvh-15rem)] overflow-y-auto p-4">
+              <p className={theirs}>Hi! What would you like to talk about?</p>
+              {status === "sent" ? (
+                <div role="status" className="mt-3 grid gap-3">
+                  <p className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-sm bg-[#25d366] px-4 py-3 break-words whitespace-pre-wrap text-[#06291a]">
+                    {values.message}
+                  </p>
+                  <p className={theirs}>
+                    Thanks, {values.name}! Your message is on its way to my WhatsApp. I will reply to {values.phone}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={writeAnother}
+                    className="w-fit py-2 font-semibold underline decoration-[#25d366] decoration-2 underline-offset-4"
+                  >
+                    Write another
+                  </button>
+                </div>
+              ) : (
+                <>
+                  {!values.message && (
+                    <ul className="mt-3 flex flex-wrap justify-end gap-2">
+                      {starters.map((s) => (
+                        <li key={s}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              set("message", `${s}. `);
+                              messageBox.current?.focus();
+                            }}
+                            className="rounded-2xl rounded-br-sm border-2 border-line px-3.5 py-1.5 font-medium transition-colors hover:border-[#25d366] active:border-[#25d366]"
+                          >
+                            {s}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <form onSubmit={send} className="mt-4 grid gap-2">
+                    {direct && (
+                      <>
+                        <input
+                          name="name"
+                          aria-label="Your name"
+                          placeholder="Your name"
+                          autoComplete="name"
+                          maxLength={80}
+                          required
+                          value={values.name}
+                          onChange={(e) => set("name", e.target.value)}
+                          className={field}
+                        />
+                        <input
+                          name="phone"
+                          type="tel"
+                          aria-label="Your WhatsApp number with country code"
+                          placeholder="WhatsApp, like +92 300 1234567"
+                          autoComplete="tel"
+                          maxLength={40}
+                          required
+                          ref={(el) => {
+                            if (el) checkPhone(el);
+                          }}
+                          value={values.phone}
+                          onChange={(e) => {
+                            checkPhone(e.target);
+                            set("phone", e.target.value);
+                          }}
+                          className={field}
+                        />
+                        <label className="absolute -left-[9999px]" aria-hidden>
+                          Leave this empty
+                          <input
+                            name="website"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            value={values.website}
+                            onChange={(e) => set("website", e.target.value)}
+                          />
+                        </label>
+                      </>
+                    )}
+                    <div className="flex items-end gap-2">
+                      <textarea
+                        ref={messageBox}
+                        name="message"
+                        rows={2}
+                        aria-label="Your message"
+                        placeholder="Write a message"
+                        maxLength={700}
+                        required
+                        value={values.message}
+                        onChange={(e) => set("message", e.target.value)}
+                        className={`${field} min-w-0 flex-1 resize-none`}
+                      />
+                      <button
+                        aria-label={direct ? "Send message" : "Open in WhatsApp"}
+                        disabled={status === "sending"}
+                        className="grid size-11 shrink-0 place-items-center rounded-full bg-[#25d366] text-[#06291a] transition-transform hover:scale-110 active:scale-95 disabled:opacity-60"
+                      >
+                        <SendHorizontal size={20} className={status === "sending" ? "animate-pulse" : ""} />
+                      </button>
+                    </div>
+                    <p role="status" className="text-sm font-medium empty:hidden">
+                      {status === "sending" && "Sending"}
+                      {error && (
+                        <>
+                          {error} You can also{" "}
+                          <a
+                            href={link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-[#25d366] decoration-2 underline-offset-4"
+                          >
+                            send it from your own WhatsApp
+                          </a>
+                          .
+                        </>
+                      )}
+                    </p>
+                  </form>
+                </>
+              )}
             </div>
           </motion.div>
         )}

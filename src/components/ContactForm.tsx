@@ -3,7 +3,7 @@
 import { CircleCheck, Mail } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { site, whatsappLink } from "@/lib/content";
-import { toInternational } from "@/lib/phone";
+import { checkPhone, sendMessage } from "@/lib/send-message";
 import Magnetic from "./Magnetic";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -29,11 +29,6 @@ export default function ContactForm({ direct }: { direct: boolean }) {
     return { name: get("name"), phone: get("phone"), message: get("message"), website: get("website") };
   };
 
-  const checkPhone = (el: HTMLInputElement) =>
-    el.setCustomValidity(
-      !el.value || toInternational(el.value) ? "" : "Start with + and your country code, for example +92 300 1234567",
-    );
-
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     const values = read();
@@ -45,23 +40,9 @@ export default function ContactForm({ direct }: { direct: boolean }) {
       return;
     }
     setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      if (!res.ok) {
-        const reply = await res.json().catch(() => null);
-        setError(reply?.error ?? "The message could not be delivered.");
-        setStatus("failed");
-        return;
-      }
-      setStatus("sent");
-    } catch {
-      setError("You seem to be offline.");
-      setStatus("failed");
-    }
+    const problem = await sendMessage(values);
+    setError(problem ?? "");
+    setStatus(problem ? "failed" : "sent");
   };
 
   const sendEmail = () => {
